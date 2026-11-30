@@ -3,6 +3,22 @@
 All notable changes to Aura Store. The format follows [Keep a Changelog](https://keepachangelog.com/),
 and the project uses `MAJOR.MINOR.PATCH` versions.
 
+## [1.9.3] - 2026-11-30
+
+### Fixed
+
+- **The type is solid again.** Manrope ships as one variable file whose weight axis defaults to 200,
+  and Compose drew that default for every style, so the whole app rendered at ExtraLight however the
+  scale asked for weight. Four static instances at 400, 500, 600 and 700 are cut from the file and
+  registered as their own resources; `manrope_variable.ttf` is gone.
+- **Secondary ink no longer reads as grey.** `Ink700` moved from `#5D5449` to `#4A4238` and
+  `CreamMeta` from `#B9AB9B` to `#D2C5B5`. Body copy and meta lines now clear 12:1 and 9:1 against
+  the page on the house palette, the wallpaper palette and any custom seed, and a scheme below that
+  floor is moved along its own tone scale until it clears it.
+- **Footnotes and captions lost their alpha.** About, device, manage, You, the source picker, the
+  background page and the settings chevrons drew secondary text at 0.7 or 0.8 alpha; they use the
+  solid `onSurfaceVariant` now.
+
 ## [1.9.2] - 2026-11-24
 
 ### Changed

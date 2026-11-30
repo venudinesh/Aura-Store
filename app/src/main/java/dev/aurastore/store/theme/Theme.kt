@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -36,7 +37,7 @@ import dev.aurastore.store.data.dynamicPaletteSupported
  * ask for, so [PaletteMode.WALLPAPER] resolves to the house colours there and the Settings row says so
  * instead of pretending the toggle did nothing.
  */
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = AccentDeep,
     onPrimary = OnAccentLight,
     primaryContainer = AccentContainerLight,
@@ -66,7 +67,7 @@ private val LightColors = lightColorScheme(
     scrim = Color(0x99000000),
 )
 
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = Accent,
     onPrimary = OnAccentDark,
     primaryContainer = AccentContainerDark,
@@ -125,6 +126,20 @@ fun Context.systemIsDark(): Boolean =
 fun effectivePalette(palette: PaletteMode): PaletteMode =
     if (palette == PaletteMode.WALLPAPER && !dynamicPaletteSupported()) PaletteMode.HOUSE else palette
 
+/**
+ * A scheme whose text roles are guaranteed to read.
+ *
+ * The three palettes are not equally well-behaved: the house ramp is measured, Material You's is the
+ * platform's, and [monetScheme]'s is arithmetic. This is the one place they are held to the same
+ * floor, so a wallpaper or a wheel seed cannot leave the body or the meta lines light in either mode.
+ * Only the text roles are touched; fills, containers and outlines keep the palette's own tones.
+ */
+internal fun ColorScheme.legibleText(): ColorScheme = copy(
+    onSurface = onSurface.readableOn(surface, BODY_TEXT_MIN),
+    onBackground = onBackground.readableOn(background, BODY_TEXT_MIN),
+    onSurfaceVariant = onSurfaceVariant.readableOn(surface, META_TEXT_MIN),
+)
+
 @Composable
 fun AuraStoreTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
@@ -137,7 +152,7 @@ fun AuraStoreTheme(
     // will not follow a helper's return value to conclude the call below is guarded — and it is right not
     // to: this function is the only place the dynamic calls are made, so this is the only place the
     // guard has to be visible.
-    val colorScheme = if (palette == PaletteMode.WALLPAPER &&
+    val chosen = if (palette == PaletteMode.WALLPAPER &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     ) {
         val context = LocalContext.current
@@ -150,6 +165,8 @@ fun AuraStoreTheme(
     } else {
         LightColors
     }
+    // One correction, after the choice, so the text floor holds for every palette and every mode.
+    val colorScheme = chosen.legibleText()
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,

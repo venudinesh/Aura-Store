@@ -93,7 +93,7 @@ internal fun BackgroundPage(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 Text(
                     stringResource(R.string.background_credit),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp),
                 )
             }
@@ -149,7 +149,7 @@ private fun BackgroundStage(theme: BackgroundTheme, modifier: Modifier = Modifie
                     Text(
                         stringResource(R.string.background_none),
                         style = MaterialTheme.typography.titleMedium,
-                        color = scheme.onSurfaceVariant.copy(alpha = 0.55f),
+                        color = scheme.onSurfaceVariant,
                         modifier = Modifier.align(Alignment.Center),
                     )
                 }

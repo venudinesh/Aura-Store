@@ -276,7 +276,7 @@ fun ManageScreen(
                 Text(
                     coverageLine,
                     style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = TABULAR),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
                 )
             }

@@ -367,7 +367,7 @@ fun YouScreen(
                             Text(
                                 stringResource(R.string.profile_usage_footnote),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
                             )
                         }
@@ -1433,7 +1433,7 @@ private fun HubRow(
         GlyphIcon(
             Glyph.ChevronRight,
             size = 18.dp,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

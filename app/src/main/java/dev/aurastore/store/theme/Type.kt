@@ -16,15 +16,17 @@ import dev.aurastore.store.R
  * the wallpaper. Google Sans, the face Play actually uses, is not redistributable, so the substitute
  * is a grotesk that holds a 12sp bottom-bar label and a 32sp page title without either looking thin.
  *
- * Upstream ships one variable file (weight axis 200–800), so `res/font/manrope_variable.ttf` is that
- * file and the entries below pin the axis to the four weights in use. SIL Open Font License 1.1,
- * text kept at `licenses/Manrope-OFL.txt`.
+ * Upstream ships one variable file (weight axis 200–800), and its default instance is 200. Compose
+ * renders that default no matter which [FontWeight] a `Font` entry declares, so one variable resource
+ * put every line on the page at hairline weight. The four files below are static instances cut from
+ * it at 400, 500, 600 and 700 with fontTools; each one carries the weight its name says. SIL Open
+ * Font License 1.1, text kept at `licenses/Manrope-OFL.txt`.
  */
 private val Manrope = FontFamily(
-    Font(R.font.manrope_variable, FontWeight.Normal),
-    Font(R.font.manrope_variable, FontWeight.Medium),
-    Font(R.font.manrope_variable, FontWeight.SemiBold),
-    Font(R.font.manrope_variable, FontWeight.Bold),
+    Font(R.font.manrope_regular, FontWeight.Normal),
+    Font(R.font.manrope_medium, FontWeight.Medium),
+    Font(R.font.manrope_semibold, FontWeight.SemiBold),
+    Font(R.font.manrope_bold, FontWeight.Bold),
 )
 
 /**

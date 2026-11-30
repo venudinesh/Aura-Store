@@ -144,7 +144,7 @@ internal fun SettingsRow(
                     GlyphIcon(
                         Glyph.ChevronRight,
                         size = 16.dp,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -416,7 +416,7 @@ internal fun SettingsCardRow(
         GlyphIcon(
             Glyph.ChevronRight,
             size = 16.dp,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

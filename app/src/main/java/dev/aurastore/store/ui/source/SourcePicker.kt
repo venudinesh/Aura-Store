@@ -438,7 +438,7 @@ private fun SourceChip(
         Text(
             status,
             style = MaterialTheme.typography.bodySmall,
-            color = if (found || selected) meta else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            color = if (found || selected) meta else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

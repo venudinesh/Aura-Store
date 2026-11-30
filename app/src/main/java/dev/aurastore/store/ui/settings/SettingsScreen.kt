@@ -255,7 +255,7 @@ private fun HubTile(card: HubCard, modifier: Modifier = Modifier) {
                 GlyphIcon(
                     Glyph.ChevronRight,
                     size = 16.dp,
-                    tint = scheme.onSurfaceVariant.copy(alpha = 0.65f),
+                    tint = scheme.onSurfaceVariant,
                 )
             }
             Spacer(Modifier.height(12.dp))
@@ -316,7 +316,7 @@ private fun HubWideCard(card: HubCard) {
             GlyphIcon(
                 Glyph.ChevronRight,
                 size = 18.dp,
-                tint = scheme.onSurfaceVariant.copy(alpha = 0.65f),
+                tint = scheme.onSurfaceVariant,
             )
         }
     }
